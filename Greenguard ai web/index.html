@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="GreenGuard AI — Detect greenwashing in corporate ESG reports using advanced NLP and machine learning. Get instant risk scores for environmental claims." />
+    <meta name="keywords" content="greenwashing, ESG, sustainability, AI, NLP, corporate reports, risk score" />
+    <title>GreenGuard AI — ESG Greenwashing Detector</title>
+
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+    <!-- Particle Canvas (shared across all pages) -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- App Root -->
+    <div id="app">
+
+        <!-- ══════════════════════════════════════════════════
+       PAGE 1: HOME
+       ══════════════════════════════════════════════════ -->
+        <div id="page-home" class="page">
+
+            <!-- Navbar -->
+            <nav class="navbar" role="navigation" aria-label="Main navigation">
+                <a href="#" class="nav-logo" id="analysis-nav-home" aria-label="GreenGuard AI Home">
+                    <img src="assets/logo.svg" alt="GreenGuard AI Logo" width="36" height="36" />
+                    <span class="nav-logo-text">GreenGuard <span>AI</span></span>
+                </a>
+                <ul class="nav-links" role="list">
+                    <li><a href="#" id="nav-how" aria-label="How It Works">How It Works</a></li>
+                    <li><a href="#" id="nav-features" aria-label="Features">Features</a></li>
+                    <li><a href="#" id="nav-ml" aria-label="ML Pipeline">ML Pipeline</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button class="btn btn-primary go-to-analysis" id="nav-get-started" aria-label="Get Started">Get
+                        Started</button>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <div id="home-hero" role="main">
+                <div class="hero-left">
+                    <div class="hero-badge">
+                        <span class="dot-live" aria-hidden="true"></span>
+                        LIVE ESG MONITORING
+                    </div>
+                    <h1>
+                        Detect <span class="accent">Greenwashing</span> in Corporate ESG Reports
+                    </h1>
+                    <p>42% of corporate sustainability claims are exaggerated or misleading. Use our proprietary NLP
+                        engine to uncover the truth behind the data and mitigate investment risks.</p>
+                    <div class="hero-btns">
+                        <button class="btn btn-primary go-to-analysis" id="btn-get-started"
+                            aria-label="Get Started with analysis">Get Started →</button>
+                        <button class="btn btn-outline" id="btn-view-demo" aria-label="View demo">View Demo ▶</button>
+                    </div>
+                </div>
+
+                <!-- Floating Preview Card -->
+                <div class="hero-right" aria-label="Analysis preview card">
+                    <div class="hero-card card-glow">
+                        <div class="hero-card-header">
+                            <span class="hero-card-title">ExxonMobil ESG 2023</span>
+                            <span class="badge badge-red">⚠ WARNING</span>
+                        </div>
+                        <div class="gauge-wrap">
+                            <div id="hero-gauge" role="img" aria-label="Risk score gauge showing 78 percent"></div>
+                        </div>
+                        <div class="hero-indicators">
+                            <div class="indicator-item" role="listitem">⚠ Vague Net-Zero Claims</div>
+                            <div class="indicator-item amber" role="listitem">⚠ Scope 3 Transparency</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div id="stats-bar" aria-label="Platform statistics">
+                <div class="stats-grid" role="list">
+                    <div class="stat-item" role="listitem">
+                        <span class="stat-value" data-count="4393" data-suffix="+" id="stat-claims"
+                            aria-label="4393 claims analyzed">0</span>
+                        <span class="stat-label">CLAIMS ANALYZED</span>
+                    </div>
+                    <div class="stat-item" role="listitem">
+                        <span class="stat-value" data-count="99.75" data-suffix="%" id="stat-accuracy"
+                            aria-label="99.75 percent accuracy">0.00</span>
+                        <span class="stat-label">ACCURACY RATE</span>
+                    </div>
+                    <div class="stat-item" role="listitem">
+                        <span class="stat-value" data-count="1200" data-suffix="+" id="stat-esg"
+                            aria-label="1200 ESG scanned">0</span>
+                        <span class="stat-label">ESG SCANNED</span>
+                    </div>
+                    <div class="stat-item" role="listitem">
+                        <span class="stat-value" data-count="850" data-suffix="+" id="stat-flagged"
+                            aria-label="850 reports flagged">0</span>
+                        <span class="stat-label">REPORTS FLAGGED</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What is Greenwashing -->
+            <section id="section-greenwash" aria-labelledby="greenwash-heading">
+                <div class="section-head">
+                    <h2 id="greenwash-heading">What is Greenwashing?</h2>
+                    <p>Understanding the fine line between genuine environmental impact and deceptive marketing
+                        strategies.</p>
+                </div>
+                <div class="comparison-grid">
+                    <!-- Deceptive Card -->
+                    <div class="compare-card red-card" role="article" aria-label="Deceptive claim example">
+                        <div class="compare-h">⊘ Deceptive Claim</div>
+                        <blockquote class="compare-quote">
+                            "Our new luxury SUV is 100% eco-friendly and protects the rainforest with every mile
+                            driven."
+                        </blockquote>
+                        <ul class="compare-points">
+                            <li>⚠ Unsubstantiated: No data provided for pollution production metrics.</li>
+                            <li>⚠ Vagueness: 'Eco-friendly' is not a legally defined or certified term here.</li>
+                        </ul>
+                        <span class="compare-badge">GREENWASHING</span>
+                    </div>
+                    <!-- Genuine Card -->
+                    <div class="compare-card green-card" role="article" aria-label="Genuine claim example">
+                        <div class="compare-h">✓ Verified Statement</div>
+                        <blockquote class="compare-quote">
+                            "We reduced Scope 1 emissions by 32.4% in 2023 through the transition to solar at our Nevada
+                            facility."
+                        </blockquote>
+                        <ul class="compare-points">
+                            <li>✓ Specific: Clear percentage reduction and specific facility mentioned.</li>
+                            <li>✓ Traceable: Solar transition is a verifiable infrastructure change.</li>
+                        </ul>
+                        <span class="compare-badge">GENUINE CLAIM</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section id="section-how" aria-labelledby="how-heading">
+                <div class="section-head">
+                    <h2 id="how-heading">How It Works</h2>
+                    <p>Seamlessly integrate ESG verification into your investment research workflow.</p>
+                </div>
+                <div class="steps-row" role="list">
+                    <div class="step-card" role="listitem">
+                        <div class="step-num">STEP 01</div>
+                        <div class="step-icon" aria-hidden="true">📄</div>
+                        <h3>Upload Report</h3>
+                        <p>Drag and drop any corporate ESG PDF or paste report text directly.</p>
+                    </div>
+                    <div class="step-connector" aria-hidden="true"></div>
+                    <div class="step-card" role="listitem">
+                        <div class="step-num">STEP 02</div>
+                        <div class="step-icon" aria-hidden="true">🧠</div>
+                        <h3>AI Parsing</h3>
+                        <p>NLP engine extracts sustainability claims and metrics from unstructured text.</p>
+                    </div>
+                    <div class="step-connector" aria-hidden="true"></div>
+                    <div class="step-card" role="listitem">
+                        <div class="step-num">STEP 03</div>
+                        <div class="step-icon" aria-hidden="true">🔍</div>
+                        <h3>Cross-Verify</h3>
+                        <p>Compare claims against third-party alternative data sources and benchmarks.</p>
+                    </div>
+                    <div class="step-connector" aria-hidden="true"></div>
+                    <div class="step-card" role="listitem">
+                        <div class="step-num">STEP 04</div>
+                        <div class="step-icon" aria-hidden="true">📊</div>
+                        <h3>Risk Score</h3>
+                        <p>Get a comprehensive risk score and an audit-ready report for your team.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ML Pipeline -->
+            <section id="section-ml" aria-labelledby="ml-heading">
+                <div class="section-head">
+                    <h2 id="ml-heading">ML Pipeline Architecture</h2>
+                    <p>Our enterprise-grade processing engine for ESG data.</p>
+                </div>
+                <div class="pipeline-card" role="region" aria-label="ML Pipeline diagram">
+                    <div class="pipeline-flow" role="list">
+                        <div class="pipeline-node" role="listitem">
+                            <span class="icon" aria-hidden="true">📄</span>
+                            <span class="name">RAW DATA</span>
+                        </div>
+                        <div class="pipeline-arrow" aria-hidden="true">→</div>
+                        <div class="pipeline-node" role="listitem">
+                            <span class="icon" aria-hidden="true">🔤</span>
+                            <span class="name">NLP ENGINE</span>
+                        </div>
+                        <div class="pipeline-arrow" aria-hidden="true">→</div>
+                        <div class="pipeline-node active" role="listitem" aria-current="true">
+                            <span class="icon" aria-hidden="true">🤖</span>
+                            <span class="name">ML CLASSIFIER</span>
+                        </div>
+                        <div class="pipeline-arrow" aria-hidden="true">→</div>
+                        <div class="pipeline-node" role="listitem">
+                            <span class="icon" aria-hidden="true">📊</span>
+                            <span class="name">SCORING</span>
+                        </div>
+                    </div>
+                    <div class="pipeline-tags" role="list" aria-label="Pipeline components">
+                        <span class="pipeline-tag" role="listitem">TF-IDF Vectorization</span>
+                        <span class="pipeline-tag" role="listitem">Sentiment Classification</span>
+                        <span class="pipeline-tag" role="listitem">Cluster Membership</span>
+                        <span class="pipeline-tag" role="listitem">Anomaly Scoring</span>
+                        <span class="pipeline-tag" role="listitem">Risk Score</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Features -->
+            <section id="section-features" aria-labelledby="features-heading">
+                <div class="section-head">
+                    <h2 id="features-heading">Key Features</h2>
+                    <p>Everything you need to audit sustainability at scale.</p>
+                </div>
+                <div class="features-grid" role="list">
+                    <article class="feature-card" role="listitem">
+                        <span class="feature-icon" aria-hidden="true">🔍</span>
+                        <h3>Claim Extraction</h3>
+                        <p>Automatically pull environmental, social, and governance claims from unstructured text data.
+                        </p>
+                    </article>
+                    <article class="feature-card" role="listitem">
+                        <span class="feature-icon" aria-hidden="true">📊</span>
+                        <h3>Peer Benchmarking</h3>
+                        <p>Compare corporate claims against industry peers and sector averages in real-time.</p>
+                    </article>
+                    <article class="feature-card" role="listitem">
+                        <span class="feature-icon" aria-hidden="true">📈</span>
+                        <h3>Temporal Analysis</h3>
+                        <p>Track claim consistency over years to detect backtracking or gradual shifting.</p>
+                    </article>
+                    <article class="feature-card" role="listitem">
+                        <span class="feature-icon" aria-hidden="true">📡</span>
+                        <h3>Live Monitoring</h3>
+                        <p>Set alerts on new corporate or social sentiment anomalies from ESG report filings.</p>
+                    </article>
+                    <article class="feature-card" role="listitem">
+                        <span class="feature-icon" aria-hidden="true">🔌</span>
+                        <h3>API Access</h3>
+                        <p>Integrate our risk-scoring engine directly into your Bloomberg or Refinitiv terminal.</p>
+                    </article>
+                    <article class="feature-card" role="listitem">
+                        <span class="feature-icon" aria-hidden="true">📋</span>
+                        <h3>Regulatory Audit</h3>
+                        <p>Ensure every claim complies with TCFD, GRI, and SASB disclosure frameworks.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer role="contentinfo">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <a href="#" class="nav-logo" aria-label="GreenGuard AI">
+                            <img src="assets/logo.svg" alt="" width="36" height="36" aria-hidden="true" />
+                            <span class="nav-logo-text">GreenGuard <span>AI</span></span>
+                        </a>
+                        <p class="footer-desc">Empowering investors and regulators with artificial intelligence to
+                            ensure environmental accountability globally.</p>
+                        <div class="social-links" aria-label="Social media links">
+                            <a href="#" class="social-link" aria-label="GitHub">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="LinkedIn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Platform</h4>
+                        <ul>
+                            <li><a href="#">Pricing</a></li>
+                            <li><a href="#">Case Studies</a></li>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">API Keys</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Ethics Policy</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p class="footer-bottom-left">© 2026 GreenGuard AI. All rights reserved. &nbsp;|&nbsp; Built with ❤
+                        using <span>Python, Scikit-learn and XGBoost</span></p>
+                    <div class="footer-bottom-right">
+                        <a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a>
+                    </div>
+                </div>
+            </footer>
+
+        </div><!-- /page-home -->
+
+
+        <!-- ══════════════════════════════════════════════════
+       PAGE 2: ANALYSIS
+       ══════════════════════════════════════════════════ -->
+        <div id="page-analysis" class="page">
+
+            <!-- Navbar -->
+            <nav class="navbar analysis-navbar" role="navigation" aria-label="Analysis navigation">
+                <a href="#" class="nav-logo" id="analysis-home-link" aria-label="GreenGuard AI Home">
+                    <img src="assets/logo.svg" alt="GreenGuard AI Logo" width="36" height="36" />
+                    <span class="nav-logo-text">GreenGuard <span>AI</span></span>
+                </a>
+                <div class="nav-tabs" role="tablist">
+                    <a href="#" class="nav-tab active" role="tab" aria-selected="true" id="nav-tab-analysis">📊
+                        Analysis</a>
+                    <a href="#" class="nav-tab" role="tab">Models</a>
+                    <a href="#" class="nav-tab" role="tab">History</a>
+                    <a href="#" class="nav-tab" role="tab">Settings</a>
+                </div>
+                <div class="nav-right">
+                    <button class="btn btn-primary" style="font-size:13px;padding:9px 18px"
+                        aria-label="Upgrade to Pro">Upgrade Pro</button>
+                    <div class="avatar" role="img" aria-label="User profile">U</div>
+                </div>
+            </nav>
+
+            <!-- Layout -->
+            <div class="analysis-layout">
+
+                <!-- Left: Main Input -->
+                <main class="analysis-main" role="main">
+                    <h1>Analyze ESG Claims</h1>
+                    <p class="subtitle">Harness deep learning to identify greenwashing and verify corporate
+                        environmental promises.</p>
+
+                    <!-- API Status -->
+                    <div style="margin-bottom:18px;display:flex;align-items:center;gap:10px;">
+                        <span id="api-status-indicator" class="badge badge-green" aria-live="polite">
+                            <span class="live-dot" aria-hidden="true"></span> CHECKING API...
+                        </span>
+                    </div>
+
+                    <!-- Input Tabs -->
+                    <div class="input-tabs" role="tablist">
+                        <button class="input-tab active" data-tab="paste" role="tab" aria-selected="true"
+                            id="input-tab-paste">📝 Paste Text</button>
+                        <button class="input-tab" data-tab="pdf" role="tab" aria-selected="false" id="input-tab-pdf">📄
+                            Upload PDF</button>
+                        <button class="input-tab" data-tab="bulk" role="tab" aria-selected="false"
+                            id="input-tab-bulk">📊 Bulk Analysis</button>
+                    </div>
+
+                    <!-- Tab 1: Paste Text -->
+                    <div class="tab-content active" id="tab-paste" role="tabpanel" aria-labelledby="input-tab-paste">
+                        <label class="input-label" for="claim-textarea">INPUT CLAIM TEXT</label>
+                        <textarea id="claim-textarea" class="claim-textarea"
+                            placeholder="Enter corporate environmental statements, marketing slogans, or annual report excerpts here..."
+                            aria-label="ESG claim text input" rows="8"></textarea>
+                        <div class="example-btns">
+                            <button class="btn btn-outline-red" id="btn-gw-example"
+                                aria-label="Load greenwash example">GREENWASH EXAMPLE</button>
+                            <button class="btn btn-outline" id="btn-genuine-example"
+                                aria-label="Load genuine example">GENUINE EXAMPLE</button>
+                        </div>
+                        <div class="analyze-btn-wrap">
+                            <button class="btn btn-primary btn-lg" id="btn-analyze-paste"
+                                aria-label="Analyze text now">ANALYZE NOW ⚡</button>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Upload PDF -->
+                    <div class="tab-content" id="tab-pdf" role="tabpanel" aria-labelledby="input-tab-pdf">
+                        <div class="drop-zone" id="drop-zone" role="button" tabindex="0"
+                            aria-label="Drop PDF file here or click to upload">
+                            <input type="file" accept=".pdf" id="pdf-file-input" aria-label="PDF file input" />
+                            <span class="drop-icon" aria-hidden="true">☁</span>
+                            <h3>Drag &amp; Drop PDF</h3>
+                            <p>or click to browse · Maximum file size: 25MB</p>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Bulk Analysis -->
+                    <div class="tab-content" id="tab-bulk" role="tabpanel" aria-labelledby="input-tab-bulk">
+                        <div class="bulk-header">
+                            <label class="input-label" for="bulk-textarea">CLAIMS (ONE PER LINE)</label>
+                            <div class="bulk-actions">
+                                <button class="btn btn-outline-gray" style="font-size:12px;padding:7px 14px"
+                                    aria-label="Export as CSV">↓ CSV</button>
+                                <button class="btn btn-outline-gray" style="font-size:12px;padding:7px 14px"
+                                    aria-label="Export as XLSX">↓ XLSX</button>
+                            </div>
+                        </div>
+                        <textarea id="bulk-textarea" class="bulk-textarea"
+                            placeholder="Enter each ESG claim on a new line...&#10;Claim 1&#10;Claim 2&#10;Claim 3"
+                            aria-label="Bulk claims input" rows="6"></textarea>
+                        <div
+                            style="margin-top:12px;background:var(--bg-card2);border-radius:10px;overflow:hidden;border:1px solid var(--border);">
+                            <div
+                                style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:20px;font-family:var(--font-mono);font-size:11px;color:var(--text-sec);font-weight:700;letter-spacing:1.5px;">
+                                <span style="flex:2">CLAIM</span><span style="flex:1">LABEL</span><span
+                                    style="flex:1">RISK SCORE</span><span style="flex:1">RISK LEVEL</span>
+                            </div>
+                            <div style="padding:20px;text-align:center;color:var(--text-sec);font-size:13px;">Enter
+                                claims above and click Analyze</div>
+                        </div>
+                        <div class="analyze-btn-wrap" style="margin-top:14px;">
+                            <button class="btn btn-primary btn-lg" id="btn-analyze-bulk"
+                                aria-label="Analyze bulk claims">ANALYZE BULK ⚡</button>
+                        </div>
+                    </div>
+                </main>
+
+                <!-- Right: Sidebar -->
+                <aside class="analysis-sidebar" role="complementary" aria-label="Model metrics">
+
+                    <!-- Model Metrics -->
+                    <div class="card metrics-card">
+                        <div class="metrics-title">
+                            <h3 style="font-size:15px;font-weight:700">Model Metrics</h3>
+                            <span class="badge badge-green">XGBOOST CLASSIFIER</span>
+                        </div>
+                        <div class="mini-gauges">
+                            <div id="gauge-accuracy" role="img" aria-label="Accuracy: 99.75 percent"></div>
+                            <div id="gauge-auc" role="img" aria-label="AUC ROC: 0.9992"></div>
+                        </div>
+                    </div>
+
+                    <!-- Validation Status -->
+                    <div class="card validation-card">
+                        <span class="validation-icon" aria-hidden="true">✅</span>
+                        <div>
+                            <h4>Validation Status</h4>
+                            <p>Cross-validated on 4,393 proprietary ESG datasets and corporate claims.</p>
+                        </div>
+                    </div>
+
+                    <!-- Neural Engine -->
+                    <div class="card validation-card">
+                        <span class="validation-icon" aria-hidden="true">🧠</span>
+                        <div>
+                            <h4>Neural Engine</h4>
+                            <p>Powered by XGBoost + NLP pipeline for semantic nuance detection.</p>
+                        </div>
+                    </div>
+
+                    <!-- Live Feed -->
+                    <div class="card live-feed-card">
+                        <div class="live-feed-header">
+                            <span class="live-label"><span class="live-dot" aria-hidden="true"></span> LIVE FEED</span>
+                            <span class="active-badge" aria-label="System active">ACTIVE</span>
+                        </div>
+                        <p style="font-size:12px;color:var(--text-sec);margin-bottom:12px;">Regional Analysis Activity
+                        </p>
+                        <canvas id="sparkline-canvas" class="live-feed-chart" width="300" height="60"
+                            aria-label="Live analysis activity chart"></canvas>
+                    </div>
+
+                </aside>
+            </div>
+
+            <!-- Analysis Footer -->
+            <footer class="analysis-footer" role="contentinfo">
+                <span>GreenGuard AI © 2026</span>
+                <div>
+                    <a href="#" style="color:var(--text-sec);text-decoration:none;margin-right:16px;">PRIVACY
+                        PROTOCOL</a>
+                    <a href="#" style="color:var(--text-sec);text-decoration:none;margin-right:16px;">API
+                        DOCUMENTATION</a>
+                    <a href="#" style="color:var(--text-sec);text-decoration:none;">SYSTEM STATUS</a>
+                </div>
+            </footer>
+
+        </div><!-- /page-analysis -->
+
+
+        <!-- ══════════════════════════════════════════════════
+       PAGE 3: LOADING
+       ══════════════════════════════════════════════════ -->
+        <div id="page-loading" class="page" role="alert" aria-live="assertive" aria-label="Analyzing your ESG claim">
+
+            <div class="center-glow" aria-hidden="true"></div>
+
+            <!-- Leaf Icon -->
+            <div class="loading-leaf" aria-hidden="true">
+                <span class="leaf-pulse">🌿</span>
+            </div>
+
+            <!-- Status Cards -->
+            <div class="status-grid" role="list">
+                <div class="status-card success" id="status-card-1" role="listitem">
+                    <span class="status-label">STATUS: SUCCESS</span>
+                    <span class="status-text">✓ Extracting Linguistic DNA...</span>
+                </div>
+                <div class="status-card success" id="status-card-2" role="listitem">
+                    <span class="status-label">STATUS: SUCCESS</span>
+                    <span class="status-text">✓ Scanning Semantic Anomalies...</span>
+                </div>
+                <div class="status-card success" id="status-card-3" role="listitem">
+                    <span class="status-label">STATUS: SUCCESS</span>
+                    <span class="status-text">✓ Cross-referencing Global ESG Benchmarks...</span>
+                </div>
+                <div class="status-card processing" id="status-card-4" role="listitem">
+                    <span class="status-label" style="color:var(--warning)">STATUS: PROCESSING</span>
+                    <span class="status-text">⏳ ML Model Ensemble: Voting in progress...</span>
+                </div>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-section" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                aria-label="Analysis progress">
+                <h3>ANALYZING REPORT</h3>
+                <p class="progress-subtitle">QUANTUM VERIFICATION LAYER V2.0</p>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-pct" id="progress-pct">0%</div>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="loading-status-bar" role="status" aria-label="System metrics">
+                <span class="status-indicator">LATENCY: 14ms</span>
+                <span class="status-indicator">TOKENS: 3,892/s</span>
+                <span class="status-indicator" id="trust-score-indicator">TRUST_SCORE: CALC...</span>
+            </div>
+
+        </div><!-- /page-loading -->
+
+
+        <!-- ══════════════════════════════════════════════════
+       PAGE 4: RESULTS
+       ══════════════════════════════════════════════════ -->
+        <div id="page-results" class="page">
+            <div class="page-inner">
+
+                <!-- Results Navbar -->
+                <nav class="results-navbar" role="navigation" aria-label="Results navigation">
+                    <div class="results-logo-wrap">
+                        <a href="#" class="nav-logo" id="results-nav-home" aria-label="GreenGuard AI Home">
+                            <img src="assets/logo.svg" alt="GreenGuard AI Logo" width="36" height="36" />
+                            <span class="nav-logo-text">GREENGUARD <span>AI</span></span>
+                        </a>
+                        <span class="results-logo-sub">PREMIUM ESG TERMINAL</span>
+                    </div>
+                    <div class="results-nav-links" role="list">
+                        <a href="#" id="results-nav-home-link" class="results-nav-home-btn" role="listitem">🏠 Home</a>
+                        <a href="#" id="results-nav-analyze" class="active" role="listitem">🔍 Analyze</a>
+                        <a href="https://github.com" target="_blank" rel="noopener" role="listitem">&lt;&gt; GitHub</a>
+                    </div>
+                </nav>
+
+                <!-- Results Content -->
+                <div class="results-inner">
+
+                    <!-- Header -->
+                    <div class="results-header">
+                        <div>
+                            <div class="results-title-name">Analysis: <em>'Eco-Future 2030 Report'</em></div>
+                            <div class="results-meta">Last updated 2 minutes ago · REPORT-ID: GG-9921-X</div>
+                        </div>
+                        <div class="results-btns">
+                            <button class="btn btn-outline-gray" aria-label="Export report">📋 Export</button>
+                            <button class="btn btn-primary" aria-label="Finalize audit">⚙ Finalize Audit</button>
+                        </div>
+                    </div>
+
+                    <!-- Main Result Card -->
+                    <div class="result-main-card card" id="result-main-card" role="main">
+                        <div
+                            style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+                            <span class="result-card-label">OVERALL GREENWASH RISK</span>
+                            <span id="result-risk-level" class="badge badge-red">HIGH RISK</span>
+                        </div>
+                        <div class="main-gauge-wrap">
+                            <div id="main-gauge" role="img" aria-label="Overall greenwash risk gauge"></div>
+                        </div>
+                        <p class="result-desc" id="result-desc">
+                            Extremely vague environmental claims detected with insufficient scientific backing or
+                            third-party verification.
+                        </p>
+                    </div>
+
+                    <!-- 4 Metric Cards -->
+                    <div class="metric-cards" role="list" aria-label="Analysis metrics">
+                        <div class="metric-card" id="metric-vagueness" role="listitem">
+                            <span class="metric-card-label">VAGUENESS</span>
+                            <div class="metric-bar-track">
+                                <div class="metric-bar-fill" style="background:#FF5252"></div>
+                            </div>
+                            <span class="metric-card-value" style="color:#FF5252">High (8.2/10)</span>
+                        </div>
+                        <div class="metric-card" id="metric-sentiment" role="listitem">
+                            <span class="metric-card-label">SENTIMENT</span>
+                            <div class="metric-bar-track">
+                                <div class="metric-bar-fill" style="background:#FFD93D"></div>
+                            </div>
+                            <span class="metric-card-value" style="color:#FFD93D">Positive (+0.4)</span>
+                        </div>
+                        <div class="metric-card" id="metric-specificity" role="listitem">
+                            <span class="metric-card-label">SPECIFICITY</span>
+                            <div class="metric-bar-track">
+                                <div class="metric-bar-fill" style="background:#FF5252"></div>
+                            </div>
+                            <span class="metric-card-value" style="color:#FF5252">Low (1.2/10)</span>
+                        </div>
+                        <div class="metric-card" id="metric-verification" role="listitem">
+                            <span class="metric-card-label">VERIFICATION</span>
+                            <div class="metric-bar-track">
+                                <div class="metric-bar-fill" style="background:#FF5252"></div>
+                            </div>
+                            <span class="metric-card-value" style="color:#FF5252">None Found</span>
+                        </div>
+                    </div>
+
+                    <!-- Indicators -->
+                    <div class="indicators-section">
+                        <h4>DETECTED INDICATORS</h4>
+                        <div class="indicator-list" id="indicator-list" role="list" aria-label="Detected indicators">
+                            <div class="indicator-pill bad">⚠ Loading indicators...</div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Analysis -->
+                    <div class="detail-grid" style="margin-top:24px;">
+
+                        <!-- Feature Impact -->
+                        <div class="detail-card">
+                            <div class="detail-card-header">
+                                <h3>Feature Impact</h3>
+                                <span class="badge badge-green">SIGNAL ATTRIBUTION</span>
+                            </div>
+                            <div id="feature-bar-chart" role="img" aria-label="Feature impact chart"></div>
+                        </div>
+
+                        <!-- Prediction Confidence -->
+                        <div class="detail-card">
+                            <div class="detail-card-header">
+                                <h3>Prediction Confidence</h3>
+                                <span class="badge badge-green">LAYER-WISE ACCURACY</span>
+                            </div>
+                            <div class="confidence-chart-wrap">
+                                <canvas id="confidence-chart" width="400" height="120"
+                                    aria-label="Confidence trend chart"></canvas>
+                            </div>
+                            <div class="confidence-stats">
+                                <div class="conf-stat">
+                                    <span class="conf-stat-label">AVERAGE</span>
+                                    <span class="conf-stat-val" id="conf-average">—</span>
+                                </div>
+                                <div class="conf-stat">
+                                    <span class="conf-stat-label">DEVIATION</span>
+                                    <span class="conf-stat-val">±0.4%</span>
+                                </div>
+                                <div class="conf-stat">
+                                    <span class="conf-stat-label">EPOCHS</span>
+                                    <span class="conf-stat-val">1,250</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div><!-- /detail-grid -->
+
+                </div><!-- /results-inner -->
+
+                <!-- Results Status Bar -->
+                <div class="results-status-bar" role="status" aria-label="System status">
+                    <div class="results-status-left">
+                        <span><span class="status-dot" aria-hidden="true"></span>NETWORK: SECURE</span>
+                        <span><span class="status-dot" aria-hidden="true"></span>NODES: 14/14 ACTIVE</span>
+                        <span><span class="status-dot" aria-hidden="true"></span>MODEL: V4.2.DELTA</span>
+                    </div>
+                    <span class="rt-monitor"><span class="status-dot" aria-hidden="true"></span> REAL-TIME MONITORING
+                        ENABLED</span>
+                </div>
+
+            </div><!-- /page-inner -->
+        </div><!-- /page-results -->
+
+    </div><!-- /app -->
+
+    <!-- Script Load Order: particles → api → charts → app -->
+    <script src="js/particles.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Nav wiring is handled in app.js -->
+
+</body>
+
+</html>
