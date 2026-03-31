@@ -2,7 +2,8 @@
 // GreenGuard AI — API Module
 // ============================================================
 
-const API_BASE = 'http://localhost:5000';
+const API_BASE = 'https://greenguard-ai-xl2b.onrender.com';
+
 
 const API = {
     async health() {
